@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./venv/bin/pip install:*)",
+      "Bash(npm install:*)",
+      "Bash(./venv/bin/python:*)",
+      "Bash(npx convex:*)",
+      "Bash(curl:*)",
+      "Bash(find:*)",
+      "Bash(npm run build:*)",
+      "Bash(npx tsc:*)",
+      "Bash(python -m py_compile:*)",
+      "Bash(grep:*)",
+      "Bash(npm run lint)",
+      "Bash(timeout 5 npm run dev)",
+      "Bash(pkill:*)",
+      "Bash(npm run dev:convex:*)"
+    ]
+  }
+}
