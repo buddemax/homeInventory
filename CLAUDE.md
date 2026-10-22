@@ -62,12 +62,12 @@ The `/api/voice/process` endpoint handles the complete flow:
 
 ### API Client Pattern
 
-All frontend API calls go through `frontend/src/api/client.ts` which exports typed API objects:
-- `itemsApi`, `locationsApi`, `loansApi`, `checkInOutApi`, `nfcApi`, `voiceApi`, `statsApi`, `exportApi`
+All frontend API calls go through `frontend/src/api/client.ts` which exports one typed API object per resource (the file is authoritative):
+- e.g. `itemsApi`, `locationsApi`, `loansApi`, `checkInOutApi`, `nfcApi`, `voiceApi`, `statsApi`, `exportApi`
 
 ### Database Schema
 
-Four main tables in `/convex/schema.ts`:
+Core tables in `/convex/schema.ts` (the file is authoritative; it also defines users, households, memberships, auditing and further tables):
 - `items` - Inventory items with QR codes, images, consumable/maintenance tracking
 - `locations` - Hierarchical locations (5 types: building, floor, room, area, storage)
 - `loans` - Item lending with borrower tracking and due dates
@@ -112,12 +112,8 @@ The `infer_location_type()` function in `backend/app/routers/voice.py` auto-dete
 
 ## Known Issues
 
-- TypeScript: `ImportMeta.env` type errors (Vite types incomplete)
-- `QRScanner.tsx`: Unused variables (`setIsScanning`, `error`)
 - `VoiceInput.tsx`: 600+ lines, should be split into smaller components
 
 ## Open TODOs
 
 - No test coverage (unit, integration, E2E)
-- No authentication system
-- Settings page not implemented (route exists but empty)
